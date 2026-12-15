@@ -1,0 +1,52 @@
+openapi: 3.0.3
+info:
+  title: Bookstore API
+  version: 1.0.0
+paths:
+  /books:
+    get:
+      operationId: searchBooks
+      summary: Search books
+      description: Find books by author or title keyword.
+      parameters:
+        - name: q
+          in: query
+          required: true
+          description: Search keyword
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 10
+    post:
+      operationId: addBook
+      summary: Add a book
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Book'
+  /books/{bookId}:
+    get:
+      summary: Get a book by id
+      parameters:
+        - name: bookId
+          in: path
+          required: true
+          schema:
+            type: string
+components:
+  schemas:
+    Book:
+      type: object
+      required: [title, author]
+      properties:
+        title:
+          type: string
+        author:
+          type: string
+        price:
+          type: number
